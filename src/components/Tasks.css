@@ -1,0 +1,244 @@
+.tasks-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  padding-top: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 200, 200, 0.3);
+  z-index: 100;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff1493 0%, #ff69b4 100%);
+  box-shadow: 0 0 10px #ff1493;
+}
+
+.tasks-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.task-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(255, 200, 200, 0.3);
+}
+
+.progress-indicator {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.task-card h2 {
+  font-size: 2em;
+  color: #ff1493;
+  margin-bottom: 15px;
+}
+
+.task-question {
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  background: linear-gradient(135deg, #fff5e6 0%, #fff0d4 100%);
+  border: 2px solid #ffd9b3;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #333;
+  font-weight: 500;
+}
+
+.option-btn:hover {
+  background: linear-gradient(135deg, #ffe6cc 0%, #ffdbaa 100%);
+  border-color: #ff1493;
+  box-shadow: 0 5px 15px rgba(255, 20, 147, 0.2);
+}
+
+.click-challenge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 0;
+}
+
+.challenge-timer {
+  font-size: 1.1em;
+  color: #666;
+  font-weight: 500;
+}
+
+.heart-btn {
+  font-size: 80px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+.heart-btn:hover {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.challenge-hint {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.number-guess {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.year-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.year-btn {
+  background: linear-gradient(135deg, #e6f7ff 0%, #d4edff 100%);
+  border: 2px solid #b3d9ff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.year-btn:hover {
+  background: linear-gradient(135deg, #cce6ff 0%, #b3d9ff 100%);
+  border-color: #1493ff;
+  box-shadow: 0 5px 15px rgba(20, 147, 255, 0.2);
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+}
+
+.popup-emoji {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.popup-content p {
+  font-size: 1.1em;
+  color: #333;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.btn-cancel,
+.btn-next {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  color: #333;
+  border: 2px solid #999;
+}
+
+.btn-cancel:hover {
+  background: #d0d0d0;
+  transform: scale(1.05);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(255, 20, 147, 0.2);
+}
+
+.btn-next:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+}
+
+@media (max-width: 600px) {
+  .tasks-page {
+    padding-top: 80px;
+  }
+
+  .task-card {
+    padding: 30px 20px;
+  }
+
+  .task-card h2 {
+    font-size: 1.5em;
+  }
+
+  .task-question {
+    font-size: 1em;
+  }
+
+  .heart-btn {
+    font-size: 60px;
+  }
+
+  .popup-content {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+}

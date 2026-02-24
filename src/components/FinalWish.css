@@ -1,0 +1,214 @@
+.final-wish-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wish-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  padding: 60px 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border: 3px solid rgba(255, 200, 200, 0.4);
+  text-align: center;
+  z-index: 10;
+}
+
+.main-emoji {
+  font-size: 120px;
+  margin-bottom: 30px;
+  display: inline-block;
+}
+
+.wish-title {
+  font-size: 2.5em;
+  color: #ff1493;
+  margin-bottom: 30px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.typewriter-message {
+  font-size: 1.3em;
+  color: #333;
+  line-height: 2;
+  margin-bottom: 40px;
+  min-height: 180px;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+  margin-left: 4px;
+  font-weight: bold;
+  color: #ff1493;
+}
+
+.cursor.hidden {
+  display: none;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.float-heart {
+  position: absolute;
+  user-select: none;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn-replay,
+.btn-home,
+.btn-memories {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-replay {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+}
+
+.btn-replay:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+}
+
+.btn-memories {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.btn-memories:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.btn-home {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+}
+
+.btn-home:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+}
+
+.balloon-decoration {
+  position: fixed;
+  top: 50px;
+  right: 50px;
+  font-size: 60px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cake-decoration {
+  position: fixed;
+  bottom: 50px;
+  left: 50px;
+  font-size: 60px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.star-decoration {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .final-wish-page {
+    padding: 15px;
+  }
+
+  .wish-card {
+    padding: 40px 25px;
+    border-radius: 25px;
+  }
+
+  .main-emoji {
+    font-size: 80px;
+  }
+
+  .wish-title {
+    font-size: 1.8em;
+  }
+
+  .typewriter-message {
+    font-size: 1.05em;
+    min-height: auto;
+  }
+
+  .action-buttons {
+    gap: 10px;
+  }
+
+  .btn-replay,
+  .btn-home {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+
+  .balloon-decoration {
+    top: 30px;
+    right: 30px;
+    font-size: 40px;
+  }
+
+  .cake-decoration {
+    bottom: 30px;
+    left: 30px;
+    font-size: 40px;
+  }
+
+  .star-decoration {
+    font-size: 30px;
+  }
+}

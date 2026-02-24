@@ -1,0 +1,501 @@
+.card-reveal-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  animation: backgroundShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  }
+  100% {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+}
+
+.stage-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  z-index: 1;
+}
+
+/* Spotlight effects */
+.spotlights {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.light-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 40vh;
+  background: linear-gradient(to bottom, rgba(255, 215, 0, 0.8), rgba(255, 140, 0, 0.4), transparent);
+  transform-origin: top center;
+  filter: blur(8px);
+}
+
+/* Cracks SVG */
+.cracks-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+}
+
+/* Panda presenter */
+.panda-presenter {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.panda-body {
+  font-size: 120px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  animation: pandaBounce 2s ease-in-out infinite;
+}
+
+@keyframes pandaBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+/* Birthday Card */
+.birthday-card {
+  position: relative;
+  z-index: 6;
+  margin-top: 30px;
+}
+
+.card-content {
+  position: relative;
+  width: 500px;
+  height: 350px;
+  background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 50%, #FFE4C4 100%);
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 40px rgba(255, 215, 0, 0.4);
+  border: 3px solid rgba(255, 215, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+  animation: cardGlow 2s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+  0%, 100% {
+    background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  }
+  50% {
+    background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+  }
+}
+
+.card-decoration {
+  position: absolute;
+  font-size: 40px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.card-decoration.top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.card-decoration.top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.card-decoration.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.card-decoration.bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.card-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff1493;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  position: relative;
+}
+
+.card-name {
+  font-size: 24px;
+  color: #ff69b4;
+  margin: 15px 0;
+  font-weight: 600;
+  z-index: 2;
+  position: relative;
+}
+
+.card-message {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+  margin: 20px 0;
+  z-index: 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-message p {
+  margin: 8px 0;
+}
+
+.card-footer {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff1493;
+  margin-top: 15px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Action buttons */
+.card-actions {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  gap: 20px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-continue {
+  padding: 15px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-continue::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-continue:hover::before {
+  left: 100%;
+}
+
+.btn-memories {
+  padding: 15px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #ff1493;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-memories:hover {
+  background: white;
+  box-shadow: 0 15px 40px rgba(255, 20, 147, 0.3);
+}
+
+/* Particles/confetti */
+.particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.particle {
+  position: fixed;
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .card-content {
+    width: 90%;
+    height: auto;
+    min-height: 300px;
+    padding: 30px 20px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .card-name {
+    font-size: 18px;
+  }
+
+  .card-message {
+    font-size: 14px;
+  }
+
+  .panda-body {
+    font-size: 80px;
+  }
+
+  .card-actions {
+    gap: 15px;
+  }
+
+  .btn-continue,
+  .btn-memories {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .card-decoration {
+    font-size: 30px;
+  }
+
+  .light-ray {
+    height: 30vh;
+    width: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-content {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-name {
+    font-size: 16px;
+  }
+
+  .card-message {
+    font-size: 12px;
+  }
+
+  .panda-body {
+    font-size: 60px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    width: 85%;
+    gap: 10px;
+  }
+
+  .btn-continue,
+  .btn-memories {
+    width: 100%;
+  }
+}
+
+/* Gift Box Trigger */
+.gift-box-trigger {
+  font-size: 60px;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  user-select: none;
+  animation: shake 2s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  10% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  20% {
+    transform: translateX(5px) rotate(2deg);
+  }
+  30% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(2deg);
+  }
+  50% {
+    transform: translateX(0) rotate(0deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+  70% {
+    transform: translateX(3px) rotate(1deg);
+  }
+  80% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+  90% {
+    transform: translateX(3px) rotate(1deg);
+  }
+}
+
+.gift-box-trigger:hover {
+  transform: scale(1.15) rotate(10deg);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+/* Video Modal Styles */
+.video-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.video-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.video-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.video-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 20px;
+}
+
+.video-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.video-close-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .video-modal-content {
+    width: 95%;
+    max-width: 600px;
+  }
+  
+  .gift-box-trigger {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-modal-content {
+    width: 98%;
+    max-width: 400px;
+  }
+  
+  .gift-box-trigger {
+    font-size: 40px;
+    margin-top: 15px;
+  }
+}
+
